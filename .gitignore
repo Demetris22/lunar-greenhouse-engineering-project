@@ -10,3 +10,6 @@ firebase-roles.json
 
 # fake ESP32 local "flash" storage
 tools/.fake-esp32-settings.json
+
+# ESP32 firmware credentials
+secrets.h
