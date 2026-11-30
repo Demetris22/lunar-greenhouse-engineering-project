@@ -7,3 +7,6 @@ dist
 
 # one-time Firebase setup file
 firebase-roles.json
+
+# fake ESP32 local "flash" storage
+tools/.fake-esp32-settings.json

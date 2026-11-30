@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "fake-esp32": "node --env-file=.env tools/fake-esp32.mjs"
   },
   "dependencies": {
     "firebase": "^12.0.0",

@@ -65,6 +65,26 @@ The **Simulator** panel (bottom right) lets you test the requirements:
 Until the ESP32 writes `greenhouse/status` and `greenhouse/settings`, the dashboard will say
 there's no data yet. You can paste the example JSON from `SPEC.md` into the console to test.
 
+## Fake ESP32 (test the real Firebase without hardware)
+
+`tools/fake-esp32.mjs` behaves like the firmware in `SPEC.md` – it signs in with the ESP32 account,
+uploads readings, handles commands from the dashboard and logs faults – but runs on your PC.
+
+1. Add the ESP32 account to `.env` (this file is not committed):
+   ```
+   ESP32_EMAIL=esp32@...
+   ESP32_PASSWORD=...
+   ```
+2. Run it in a second terminal while the dashboard is open:
+   ```bash
+   npm run fake-esp32
+   ```
+3. Keys while it runs: `w` water low · `h` heatwave · `d` DHT22 fail · `s` soil sensor fail ·
+   `p` pump stuck · `o` offline/online · `q` quit.
+
+The `FIRMWARE:` comments in the script mark what the real ESP32 code has to do at each step.
+Only run one fake ESP32 (or the real board) at a time.
+
 ## Deploy
 
 ```bash
