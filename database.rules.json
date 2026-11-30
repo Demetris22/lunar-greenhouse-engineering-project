@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "greenhouse": {
+      ".read": "auth != null && root.child('users/' + auth.uid + '/role').exists()",
+
+      "status":   { ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'device'" },
+      "settings": { ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'device'" },
+      "faultLog": { ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'device'" },
+
+      "readings": {
+        ".indexOn": ["ts"],
+        ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'device'"
+      },
+
+      "commands": {
+        ".indexOn": ["status", "createdAt"],
+        "$commandId": {
+          ".write": "auth != null && ((!data.exists() && root.child('users/' + auth.uid + '/role').val() === 'operator') || (data.exists() && newData.exists() && root.child('users/' + auth.uid + '/role').val() === 'device'))",
+          ".validate": "newData.hasChildren(['type', 'payload', 'status', 'createdBy', 'createdAt'])",
+          "type": {
+            ".validate": "newData.val() === 'SET_SETTINGS' || newData.val() === 'MANUAL' || newData.val() === 'ACK_FAULT'"
+          },
+          "status": {
+            ".validate": "(!data.exists() && newData.val() === 'PENDING') || (data.val() === 'PENDING' && (newData.val() === 'APPLIED' || newData.val() === 'REJECTED'))"
+          },
+          "createdBy": {
+            ".validate": "(!data.exists() && newData.val() === auth.uid) || (data.exists() && newData.val() === data.val())"
+          },
+          "createdAt": {
+            ".validate": "(!data.exists() && newData.val() === now) || (data.exists() && newData.val() === data.val())"
+          }
+        }
+      }
+    }
+  }
+}
